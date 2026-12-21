@@ -43,7 +43,7 @@ namespace Mp3Merger
             this.formatColumn = new System.Windows.Forms.ColumnHeader();
             this.sizeColumn = new System.Windows.Forms.ColumnHeader();
             this.folderColumn = new System.Windows.Forms.ColumnHeader();
-            this.emptyLabel = new System.Windows.Forms.Label();
+            this.dropZone = new Mp3Merger.Controls.DropZone();
             this.fileButtonsPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.addButton = new System.Windows.Forms.Button();
             this.removeButton = new System.Windows.Forms.Button();
@@ -54,9 +54,15 @@ namespace Mp3Merger
             this.warningLabel = new System.Windows.Forms.Label();
             this.saveLabel = new System.Windows.Forms.Label();
             this.saveLayout = new System.Windows.Forms.TableLayoutPanel();
+            this.outputBorderPanel = new System.Windows.Forms.Panel();
+            this.outputInnerPanel = new System.Windows.Forms.Panel();
             this.outputTextBox = new System.Windows.Forms.TextBox();
             this.browseButton = new System.Windows.Forms.Button();
-            this.progressBar = new System.Windows.Forms.ProgressBar();
+            this.progressBar = new Mp3Merger.Controls.SlimProgressBar();
+            this.footerLayout = new System.Windows.Forms.TableLayoutPanel();
+            this.headerLayout = new System.Windows.Forms.TableLayoutPanel();
+            this.titleLabel = new System.Windows.Forms.Label();
+            this.subtitleLabel = new System.Windows.Forms.Label();
             this.statusLayout = new System.Windows.Forms.TableLayoutPanel();
             this.statusLabel = new System.Windows.Forms.Label();
             this.showInFolderLink = new System.Windows.Forms.LinkLabel();
@@ -68,36 +74,72 @@ namespace Mp3Merger
             this.filesPanel.SuspendLayout();
             this.fileButtonsPanel.SuspendLayout();
             this.saveLayout.SuspendLayout();
+            this.outputBorderPanel.SuspendLayout();
+            this.outputInnerPanel.SuspendLayout();
             this.statusLayout.SuspendLayout();
+            this.footerLayout.SuspendLayout();
+            this.headerLayout.SuspendLayout();
             this.SuspendLayout();
             //
             // rootLayout
             //
             this.rootLayout.ColumnCount = 1;
             this.rootLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.rootLayout.Controls.Add(this.filesHeaderLayout, 0, 0);
-            this.rootLayout.Controls.Add(this.filesLayout, 0, 1);
-            this.rootLayout.Controls.Add(this.hintLabel, 0, 2);
-            this.rootLayout.Controls.Add(this.warningLabel, 0, 3);
-            this.rootLayout.Controls.Add(this.saveLabel, 0, 4);
-            this.rootLayout.Controls.Add(this.saveLayout, 0, 5);
-            this.rootLayout.Controls.Add(this.progressBar, 0, 6);
-            this.rootLayout.Controls.Add(this.statusLayout, 0, 7);
+            this.rootLayout.Controls.Add(this.headerLayout, 0, 0);
+            this.rootLayout.Controls.Add(this.filesHeaderLayout, 0, 1);
+            this.rootLayout.Controls.Add(this.filesLayout, 0, 2);
+            this.rootLayout.Controls.Add(this.hintLabel, 0, 3);
+            this.rootLayout.Controls.Add(this.warningLabel, 0, 4);
+            this.rootLayout.Controls.Add(this.saveLabel, 0, 5);
+            this.rootLayout.Controls.Add(this.saveLayout, 0, 6);
             this.rootLayout.Dock = System.Windows.Forms.DockStyle.Fill;
             this.rootLayout.Location = new System.Drawing.Point(0, 0);
             this.rootLayout.Name = "rootLayout";
-            this.rootLayout.Padding = new System.Windows.Forms.Padding(9);
-            this.rootLayout.RowCount = 8;
+            this.rootLayout.Padding = new System.Windows.Forms.Padding(18, 14, 18, 12);
+            this.rootLayout.RowCount = 7;
+            this.rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.rootLayout.Size = new System.Drawing.Size(684, 521);
+            this.rootLayout.Size = new System.Drawing.Size(720, 470);
             this.rootLayout.TabIndex = 0;
+            //
+            // headerLayout
+            //
+            this.headerLayout.AutoSize = true;
+            this.headerLayout.ColumnCount = 1;
+            this.headerLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.headerLayout.Controls.Add(this.titleLabel, 0, 0);
+            this.headerLayout.Controls.Add(this.subtitleLabel, 0, 1);
+            this.headerLayout.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.headerLayout.Margin = new System.Windows.Forms.Padding(0, 0, 0, 14);
+            this.headerLayout.Name = "headerLayout";
+            this.headerLayout.RowCount = 2;
+            this.headerLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.headerLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.headerLayout.TabIndex = 0;
+            //
+            // titleLabel
+            //
+            this.titleLabel.AutoSize = true;
+            this.titleLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 16F, System.Drawing.FontStyle.Bold);
+            this.titleLabel.Margin = new System.Windows.Forms.Padding(0);
+            this.titleLabel.Name = "titleLabel";
+            this.titleLabel.TabIndex = 0;
+            this.titleLabel.Text = "Mp3 Merger";
+            this.titleLabel.UseMnemonic = false;
+            //
+            // subtitleLabel
+            //
+            this.subtitleLabel.AutoSize = true;
+            this.subtitleLabel.Margin = new System.Windows.Forms.Padding(1, 2, 0, 0);
+            this.subtitleLabel.Name = "subtitleLabel";
+            this.subtitleLabel.TabIndex = 1;
+            this.subtitleLabel.Text = "Join MP3 files into one, in the order you choose. No re-encoding, so no quality loss.";
+            this.subtitleLabel.UseMnemonic = false;
             //
             // filesHeaderLayout
             //
@@ -113,13 +155,13 @@ namespace Mp3Merger
             this.filesHeaderLayout.RowCount = 1;
             this.filesHeaderLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.filesHeaderLayout.Size = new System.Drawing.Size(666, 25);
-            this.filesHeaderLayout.TabIndex = 0;
+            this.filesHeaderLayout.TabIndex = 1;
             //
             // filesLabel
             //
             this.filesLabel.AutoSize = true;
-            this.filesLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
-            this.filesLabel.Margin = new System.Windows.Forms.Padding(3, 3, 3, 6);
+            this.filesLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F, System.Drawing.FontStyle.Bold);
+            this.filesLabel.Margin = new System.Windows.Forms.Padding(0, 3, 3, 8);
             this.filesLabel.Name = "filesLabel";
             this.filesLabel.TabIndex = 0;
             this.filesLabel.Text = "1. &Files to merge";
@@ -146,12 +188,12 @@ namespace Mp3Merger
             this.filesLayout.RowCount = 1;
             this.filesLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.filesLayout.Size = new System.Drawing.Size(666, 280);
-            this.filesLayout.TabIndex = 1;
+            this.filesLayout.TabIndex = 2;
             //
             // filesPanel
             //
             this.filesPanel.Controls.Add(this.listView);
-            this.filesPanel.Controls.Add(this.emptyLabel);
+            this.filesPanel.Controls.Add(this.dropZone);
             this.filesPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.filesPanel.Name = "filesPanel";
             this.filesPanel.TabIndex = 0;
@@ -193,12 +235,12 @@ namespace Mp3Merger
             // nameColumn
             //
             this.nameColumn.Text = "Name";
-            this.nameColumn.Width = 200;
+            this.nameColumn.Width = 190;
             //
             // formatColumn
             //
             this.formatColumn.Text = "Format";
-            this.formatColumn.Width = 110;
+            this.formatColumn.Width = 130;
             //
             // sizeColumn
             //
@@ -211,23 +253,16 @@ namespace Mp3Merger
             this.folderColumn.Text = "Folder";
             this.folderColumn.Width = 120;
             //
-            // emptyLabel
+            // dropZone
             //
-            this.emptyLabel.AllowDrop = true;
-            this.emptyLabel.BackColor = System.Drawing.SystemColors.Window;
-            this.emptyLabel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.emptyLabel.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.emptyLabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.emptyLabel.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.emptyLabel.Name = "emptyLabel";
-            this.emptyLabel.TabIndex = 1;
-            this.emptyLabel.Text = "Drag MP3 files or a folder here\r\nor click Add files";
-            this.emptyLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.emptyLabel.UseMnemonic = false;
-            this.emptyLabel.Click += new System.EventHandler(this.AddButton_Click);
-            this.emptyLabel.DragDrop += new System.Windows.Forms.DragEventHandler(this.ListView_DragDrop);
-            this.emptyLabel.DragEnter += new System.Windows.Forms.DragEventHandler(this.ListView_DragOver);
-            this.emptyLabel.DragOver += new System.Windows.Forms.DragEventHandler(this.ListView_DragOver);
+            this.dropZone.AllowDrop = true;
+            this.dropZone.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dropZone.Name = "dropZone";
+            this.dropZone.TabIndex = 1;
+            this.dropZone.Click += new System.EventHandler(this.AddButton_Click);
+            this.dropZone.DragDrop += new System.Windows.Forms.DragEventHandler(this.ListView_DragDrop);
+            this.dropZone.DragEnter += new System.Windows.Forms.DragEventHandler(this.ListView_DragOver);
+            this.dropZone.DragOver += new System.Windows.Forms.DragEventHandler(this.ListView_DragOver);
             //
             // fileButtonsPanel
             //
@@ -239,7 +274,7 @@ namespace Mp3Merger
             this.fileButtonsPanel.Controls.Add(this.clearButton);
             this.fileButtonsPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.fileButtonsPanel.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.fileButtonsPanel.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
+            this.fileButtonsPanel.Margin = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.fileButtonsPanel.Name = "fileButtonsPanel";
             this.fileButtonsPanel.TabIndex = 1;
             this.fileButtonsPanel.WrapContents = false;
@@ -248,82 +283,88 @@ namespace Mp3Merger
             //
             this.addButton.Margin = new System.Windows.Forms.Padding(3, 0, 3, 12);
             this.addButton.Name = "addButton";
-            this.addButton.Size = new System.Drawing.Size(110, 30);
+            this.addButton.Size = new System.Drawing.Size(124, 32);
             this.addButton.TabIndex = 0;
-            this.addButton.Text = "&Add files...";
+            this.addButton.Text = "+  &Add files...";
             this.toolTip.SetToolTip(this.addButton, "Add MP3 files to the end of the list (Ctrl+O)");
-            this.addButton.UseVisualStyleBackColor = true;
+            this.addButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.addButton.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
             this.addButton.Click += new System.EventHandler(this.AddButton_Click);
             //
             // removeButton
             //
             this.removeButton.Margin = new System.Windows.Forms.Padding(3, 0, 3, 12);
             this.removeButton.Name = "removeButton";
-            this.removeButton.Size = new System.Drawing.Size(110, 30);
+            this.removeButton.Size = new System.Drawing.Size(124, 32);
             this.removeButton.TabIndex = 1;
             this.removeButton.Text = "&Remove";
             this.toolTip.SetToolTip(this.removeButton, "Remove the selected files (Delete)");
-            this.removeButton.UseVisualStyleBackColor = true;
+            this.removeButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.removeButton.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
             this.removeButton.Click += new System.EventHandler(this.RemoveButton_Click);
             //
             // moveUpButton
             //
             this.moveUpButton.Margin = new System.Windows.Forms.Padding(3, 0, 3, 3);
             this.moveUpButton.Name = "moveUpButton";
-            this.moveUpButton.Size = new System.Drawing.Size(110, 30);
+            this.moveUpButton.Size = new System.Drawing.Size(124, 32);
             this.moveUpButton.TabIndex = 2;
-            this.moveUpButton.Text = "Move &up";
+            this.moveUpButton.Text = "\u2191  Move &up";
             this.toolTip.SetToolTip(this.moveUpButton, "Play the selected files earlier (Ctrl+Up)");
-            this.moveUpButton.UseVisualStyleBackColor = true;
+            this.moveUpButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.moveUpButton.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
             this.moveUpButton.Click += new System.EventHandler(this.MoveUpButton_Click);
             //
             // moveDownButton
             //
             this.moveDownButton.Margin = new System.Windows.Forms.Padding(3, 0, 3, 12);
             this.moveDownButton.Name = "moveDownButton";
-            this.moveDownButton.Size = new System.Drawing.Size(110, 30);
+            this.moveDownButton.Size = new System.Drawing.Size(124, 32);
             this.moveDownButton.TabIndex = 3;
-            this.moveDownButton.Text = "Move &down";
+            this.moveDownButton.Text = "\u2193  Move &down";
             this.toolTip.SetToolTip(this.moveDownButton, "Play the selected files later (Ctrl+Down)");
-            this.moveDownButton.UseVisualStyleBackColor = true;
+            this.moveDownButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.moveDownButton.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
             this.moveDownButton.Click += new System.EventHandler(this.MoveDownButton_Click);
             //
             // clearButton
             //
             this.clearButton.Margin = new System.Windows.Forms.Padding(3, 0, 3, 3);
             this.clearButton.Name = "clearButton";
-            this.clearButton.Size = new System.Drawing.Size(110, 30);
+            this.clearButton.Size = new System.Drawing.Size(124, 32);
             this.clearButton.TabIndex = 4;
             this.clearButton.Text = "&Clear list";
             this.toolTip.SetToolTip(this.clearButton, "Remove every file from the list");
-            this.clearButton.UseVisualStyleBackColor = true;
+            this.clearButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.clearButton.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
             this.clearButton.Click += new System.EventHandler(this.ClearButton_Click);
             //
             // hintLabel
             //
             this.hintLabel.AutoSize = true;
             this.hintLabel.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.hintLabel.Margin = new System.Windows.Forms.Padding(3, 6, 3, 0);
+            this.hintLabel.Margin = new System.Windows.Forms.Padding(0, 8, 3, 0);
             this.hintLabel.Name = "hintLabel";
-            this.hintLabel.TabIndex = 2;
+            this.hintLabel.TabIndex = 3;
             this.hintLabel.Text = "Files are joined from top to bottom. Drag them to change the order.";
             //
             // warningLabel
             //
             this.warningLabel.AutoSize = true;
-            this.warningLabel.Margin = new System.Windows.Forms.Padding(3, 6, 3, 0);
+            this.warningLabel.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
+            this.warningLabel.Padding = new System.Windows.Forms.Padding(8, 6, 8, 6);
             this.warningLabel.Name = "warningLabel";
-            this.warningLabel.TabIndex = 3;
+            this.warningLabel.TabIndex = 4;
             this.warningLabel.UseMnemonic = false;
             this.warningLabel.Visible = false;
             //
             // saveLabel
             //
             this.saveLabel.AutoSize = true;
-            this.saveLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
-            this.saveLabel.Margin = new System.Windows.Forms.Padding(3, 15, 3, 6);
+            this.saveLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F, System.Drawing.FontStyle.Bold);
+            this.saveLabel.Margin = new System.Windows.Forms.Padding(0, 18, 3, 8);
             this.saveLabel.Name = "saveLabel";
-            this.saveLabel.TabIndex = 4;
+            this.saveLabel.TabIndex = 5;
             this.saveLabel.Text = "2. &Save as";
             //
             // saveLayout
@@ -332,19 +373,41 @@ namespace Mp3Merger
             this.saveLayout.ColumnCount = 2;
             this.saveLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.saveLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.saveLayout.Controls.Add(this.outputTextBox, 0, 0);
+            this.saveLayout.Controls.Add(this.outputBorderPanel, 0, 0);
             this.saveLayout.Controls.Add(this.browseButton, 1, 0);
             this.saveLayout.Dock = System.Windows.Forms.DockStyle.Fill;
             this.saveLayout.Margin = new System.Windows.Forms.Padding(0);
             this.saveLayout.Name = "saveLayout";
             this.saveLayout.RowCount = 1;
             this.saveLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.saveLayout.TabIndex = 5;
+            this.saveLayout.TabIndex = 6;
+            //
+            // outputBorderPanel
+            //
+            this.outputBorderPanel.Controls.Add(this.outputInnerPanel);
+            this.outputBorderPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.outputBorderPanel.Margin = new System.Windows.Forms.Padding(0);
+            this.outputBorderPanel.Name = "outputBorderPanel";
+            this.outputBorderPanel.Padding = new System.Windows.Forms.Padding(1);
+            this.outputBorderPanel.Size = new System.Drawing.Size(550, 32);
+            this.outputBorderPanel.TabIndex = 0;
+            //
+            // outputInnerPanel
+            //
+            this.outputInnerPanel.Controls.Add(this.outputTextBox);
+            this.outputInnerPanel.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.outputInnerPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.outputInnerPanel.Name = "outputInnerPanel";
+            this.outputInnerPanel.Padding = new System.Windows.Forms.Padding(8, 6, 8, 0);
+            this.outputInnerPanel.TabIndex = 0;
+            this.outputInnerPanel.Click += new System.EventHandler(this.OutputInnerPanel_Click);
             //
             // outputTextBox
             //
             this.outputTextBox.AccessibleName = "Save the merged file as";
-            this.outputTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.outputTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.outputTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.outputTextBox.Margin = new System.Windows.Forms.Padding(0);
             this.outputTextBox.Name = "outputTextBox";
             this.outputTextBox.TabIndex = 0;
             this.toolTip.SetToolTip(this.outputTextBox, "Where the merged file is saved. You can type a path or click Browse.");
@@ -352,23 +415,37 @@ namespace Mp3Merger
             //
             // browseButton
             //
-            this.browseButton.Margin = new System.Windows.Forms.Padding(6, 3, 3, 3);
+            this.browseButton.Margin = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.browseButton.Name = "browseButton";
-            this.browseButton.Size = new System.Drawing.Size(110, 30);
+            this.browseButton.Size = new System.Drawing.Size(124, 32);
             this.browseButton.TabIndex = 1;
             this.browseButton.Text = "&Browse...";
             this.toolTip.SetToolTip(this.browseButton, "Choose the folder and name for the merged file");
-            this.browseButton.UseVisualStyleBackColor = true;
-            this.browseButton.Click += new System.EventHandler(this.BrowseButton_Click);
+                        this.browseButton.Click += new System.EventHandler(this.BrowseButton_Click);
+            //
+            // footerLayout
+            //
+            this.footerLayout.AutoSize = true;
+            this.footerLayout.ColumnCount = 1;
+            this.footerLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.footerLayout.Controls.Add(this.progressBar, 0, 0);
+            this.footerLayout.Controls.Add(this.statusLayout, 0, 1);
+            this.footerLayout.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.footerLayout.Name = "footerLayout";
+            this.footerLayout.Padding = new System.Windows.Forms.Padding(18, 12, 18, 12);
+            this.footerLayout.RowCount = 2;
+            this.footerLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.footerLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.footerLayout.TabIndex = 1;
             //
             // progressBar
             //
             this.progressBar.AccessibleName = "Merge progress";
             this.progressBar.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.progressBar.Margin = new System.Windows.Forms.Padding(3, 15, 3, 3);
+            this.progressBar.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
             this.progressBar.Name = "progressBar";
-            this.progressBar.Size = new System.Drawing.Size(660, 18);
-            this.progressBar.TabIndex = 6;
+            this.progressBar.Size = new System.Drawing.Size(684, 6);
+            this.progressBar.TabIndex = 0;
             //
             // statusLayout
             //
@@ -385,7 +462,7 @@ namespace Mp3Merger
             this.statusLayout.Name = "statusLayout";
             this.statusLayout.RowCount = 1;
             this.statusLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.statusLayout.TabIndex = 7;
+            this.statusLayout.TabIndex = 1;
             //
             // statusLabel
             //
@@ -393,6 +470,7 @@ namespace Mp3Merger
             this.statusLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.statusLabel.AutoEllipsis = true;
             this.statusLabel.Name = "statusLabel";
+            this.statusLabel.Margin = new System.Windows.Forms.Padding(0);
             this.statusLabel.Size = new System.Drawing.Size(400, 20);
             this.statusLabel.TabIndex = 0;
             this.statusLabel.UseMnemonic = false;
@@ -411,24 +489,24 @@ namespace Mp3Merger
             //
             // mergeButton
             //
-            this.mergeButton.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
-            this.mergeButton.Margin = new System.Windows.Forms.Padding(6, 6, 3, 3);
+            this.mergeButton.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
+            this.mergeButton.Margin = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.mergeButton.Name = "mergeButton";
-            this.mergeButton.Size = new System.Drawing.Size(110, 34);
+            this.mergeButton.Size = new System.Drawing.Size(140, 38);
             this.mergeButton.TabIndex = 2;
             this.mergeButton.Text = "&Merge";
-            this.mergeButton.UseVisualStyleBackColor = true;
-            this.mergeButton.Click += new System.EventHandler(this.MergeButton_Click);
+                        this.mergeButton.Click += new System.EventHandler(this.MergeButton_Click);
             //
             // MainForm
             //
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(684, 521);
+            this.ClientSize = new System.Drawing.Size(720, 560);
             this.Controls.Add(this.rootLayout);
+            this.Controls.Add(this.footerLayout);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.MinimumSize = new System.Drawing.Size(560, 460);
+            this.MinimumSize = new System.Drawing.Size(600, 520);
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Mp3 Merger";
@@ -443,9 +521,17 @@ namespace Mp3Merger
             this.fileButtonsPanel.ResumeLayout(false);
             this.saveLayout.ResumeLayout(false);
             this.saveLayout.PerformLayout();
+            this.outputBorderPanel.ResumeLayout(false);
+            this.outputInnerPanel.ResumeLayout(false);
+            this.outputInnerPanel.PerformLayout();
             this.statusLayout.ResumeLayout(false);
             this.statusLayout.PerformLayout();
+            this.footerLayout.ResumeLayout(false);
+            this.footerLayout.PerformLayout();
+            this.headerLayout.ResumeLayout(false);
+            this.headerLayout.PerformLayout();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -463,7 +549,7 @@ namespace Mp3Merger
         private System.Windows.Forms.ColumnHeader formatColumn;
         private System.Windows.Forms.ColumnHeader sizeColumn;
         private System.Windows.Forms.ColumnHeader folderColumn;
-        private System.Windows.Forms.Label emptyLabel;
+        private Mp3Merger.Controls.DropZone dropZone;
         private System.Windows.Forms.FlowLayoutPanel fileButtonsPanel;
         private System.Windows.Forms.Button addButton;
         private System.Windows.Forms.Button removeButton;
@@ -474,9 +560,15 @@ namespace Mp3Merger
         private System.Windows.Forms.Label warningLabel;
         private System.Windows.Forms.Label saveLabel;
         private System.Windows.Forms.TableLayoutPanel saveLayout;
+        private System.Windows.Forms.Panel outputBorderPanel;
+        private System.Windows.Forms.Panel outputInnerPanel;
         private System.Windows.Forms.TextBox outputTextBox;
         private System.Windows.Forms.Button browseButton;
-        private System.Windows.Forms.ProgressBar progressBar;
+        private Mp3Merger.Controls.SlimProgressBar progressBar;
+        private System.Windows.Forms.TableLayoutPanel footerLayout;
+        private System.Windows.Forms.TableLayoutPanel headerLayout;
+        private System.Windows.Forms.Label titleLabel;
+        private System.Windows.Forms.Label subtitleLabel;
         private System.Windows.Forms.TableLayoutPanel statusLayout;
         private System.Windows.Forms.Label statusLabel;
         private System.Windows.Forms.LinkLabel showInFolderLink;

@@ -10,6 +10,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Mp3Merger.Controls;
 
 namespace Mp3Merger
 {
@@ -34,9 +35,7 @@ namespace Mp3Merger
         public MainForm()
         {
             InitializeComponent();
-            warningLabel.ForeColor = SystemInformation.HighContrast
-                ? SystemColors.ControlText
-                : Color.FromArgb(157, 93, 0);
+            ApplyTheme();
             RefreshState();
             SetStatus("Add the MP3 files you want to join.");
         }
@@ -178,7 +177,12 @@ namespace Mp3Merger
 
         private static ListViewItem CreateListItem(TrackItem track)
         {
-            var item = new ListViewItem(string.Empty) { Tag = track, ToolTipText = track.FullPath };
+            var item = new ListViewItem(string.Empty)
+            {
+                Tag = track,
+                ToolTipText = track.FullPath,
+                UseItemStyleForSubItems = false,
+            };
             item.SubItems.Add(track.FileName);
             item.SubItems.Add(track.FormatText);
             item.SubItems.Add(FormatSize(track.Size));
@@ -402,6 +406,11 @@ namespace Mp3Merger
                 return;
             }
 
+            if (sender == dropZone)
+            {
+                dropZone.IsDragTarget = true;
+            }
+
             if (listView.Visible)
             {
                 Point point = listView.PointToClient(new Point(e.X, e.Y));
@@ -578,6 +587,11 @@ namespace Mp3Merger
             }
         }
 
+        private void OutputInnerPanel_Click(object sender, EventArgs e)
+        {
+            outputTextBox.Focus();
+        }
+
         private void ShowInFolderLink_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             if (lastSavedPath == null) return;
@@ -627,7 +641,7 @@ namespace Mp3Merger
 
                 lastSavedPath = outputPath;
                 progressBar.Value = 100;
-                SetStatus("Saved " + Path.GetFileName(outputPath) + " (" + FormatSize(size) + ").");
+                SetStatus("Saved " + Path.GetFileName(outputPath) + " (" + FormatSize(size) + ").", StatusKind.Success);
                 showInFolderLink.Visible = true;
 
                 // A new merge from the same list shouldn't silently replace this
@@ -650,7 +664,7 @@ namespace Mp3Merger
             catch (Exception ex)
             {
                 progressBar.Value = 0;
-                SetStatus("The merge didn't finish. Nothing was saved.");
+                SetStatus("The merge didn't finish. Nothing was saved.", StatusKind.Error);
                 ShowError("Couldn't merge the files.", DescribeError(ex));
             }
             finally
@@ -769,7 +783,7 @@ namespace Mp3Merger
         private void SetMergingUi(bool merging)
         {
             listView.Enabled = !merging;
-            emptyLabel.Enabled = !merging;
+            dropZone.Enabled = !merging;
             outputTextBox.ReadOnly = merging;
             browseButton.Enabled = !merging;
             if (merging) showInFolderLink.Visible = false;
@@ -851,7 +865,9 @@ namespace Mp3Merger
 
             bool empty = count == 0;
             listView.Visible = !empty;
-            emptyLabel.Visible = empty;
+            dropZone.Visible = empty;
+            filesPanel.Padding = empty ? Padding.Empty : new Padding(1);
+            filesPanel.BackColor = empty ? Theme.Background : Theme.Border;
 
             long totalSize = Tracks.Sum(t => t.Size);
             filesSummaryLabel.Text = empty
@@ -877,16 +893,27 @@ namespace Mp3Merger
                 warnings.Add("\u26A0 " + unknown.Count + " files don't look like MP3 files.");
             }
 
+            // Mark the Format of files that differ from the most common one.
+            string usual = tracks.Where(t => t.LooksLikeMp3).GroupBy(t => t.FormatText)
+                .OrderByDescending(g => g.Count()).Select(g => g.Key).FirstOrDefault();
+            foreach (ListViewItem item in listView.Items)
+            {
+                var track = (TrackItem)item.Tag;
+                bool odd = !track.LooksLikeMp3 || (usual != null && track.FormatText != usual);
+                item.SubItems[2].ForeColor = odd ? Theme.Warning : listView.ForeColor;
+            }
+
             int formats = tracks.Where(t => t.LooksLikeMp3).Select(t => t.FormatText).Distinct().Count();
             if (formats > 1)
             {
-                warnings.Add("\u26A0 These files don't all have the same sample rate and channels (see Format), "
+                warnings.Add("\u26A0 These files don't all have the same sample rate and channels (marked in Format), "
                     + "so some players may play parts of the merged file at the wrong speed.");
             }
 
             warningLabel.Text = string.Join(Environment.NewLine, warnings);
             warningLabel.Visible = warnings.Count > 0;
-            warningLabel.MaximumSize = new Size(Math.Max(200, rootLayout.ClientSize.Width - rootLayout.Padding.Horizontal - 6), 0);
+            warningLabel.MaximumSize = new Size(Math.Max(200, rootLayout.ClientSize.Width - rootLayout.Padding.Horizontal), 0);
+            listView.Invalidate();
         }
 
         protected override void OnResize(EventArgs e)
@@ -894,7 +921,7 @@ namespace Mp3Merger
             base.OnResize(e);
             if (warningLabel != null && warningLabel.Visible)
             {
-                warningLabel.MaximumSize = new Size(Math.Max(200, rootLayout.ClientSize.Width - rootLayout.Padding.Horizontal - 6), 0);
+                warningLabel.MaximumSize = new Size(Math.Max(200, rootLayout.ClientSize.Width - rootLayout.Padding.Horizontal), 0);
             }
         }
 
@@ -919,10 +946,72 @@ namespace Mp3Merger
             }
         }
 
+        private enum StatusKind
+        {
+            Normal,
+            Success,
+            Error,
+        }
+
         private void SetStatus(string text)
         {
-            statusLabel.Text = text;
+            SetStatus(text, StatusKind.Normal);
+        }
+
+        private void SetStatus(string text, StatusKind kind)
+        {
+            statusLabel.Text = kind == StatusKind.Success ? "\u2713  " + text : text;
             statusLabel.AccessibleDescription = text;
+            statusLabel.ForeColor = kind == StatusKind.Success ? Theme.Success
+                : kind == StatusKind.Error ? Theme.Error
+                : Theme.MutedText;
+        }
+
+        private void ApplyTheme()
+        {
+            BackColor = Theme.Background;
+            ForeColor = Theme.Text;
+            rootLayout.BackColor = Theme.Background;
+
+            titleLabel.ForeColor = Theme.Text;
+            subtitleLabel.ForeColor = Theme.MutedText;
+            filesLabel.ForeColor = Theme.Text;
+            saveLabel.ForeColor = Theme.Text;
+            filesSummaryLabel.ForeColor = Theme.MutedText;
+            hintLabel.ForeColor = Theme.MutedText;
+            warningLabel.ForeColor = Theme.Warning;
+            warningLabel.BackColor = Theme.WarningFill;
+
+            Theme.StyleButton(addButton, false);
+            Theme.StyleButton(removeButton, false);
+            Theme.StyleButton(moveUpButton, false);
+            Theme.StyleButton(moveDownButton, false);
+            Theme.StyleButton(clearButton, false);
+            Theme.StyleButton(browseButton, false);
+            Theme.StyleButton(mergeButton, true);
+
+            // Thin borders come from a 1-pixel padding around a panel filled
+            // with the border color, which looks the same on every Windows version.
+            outputBorderPanel.BackColor = Theme.Border;
+            outputInnerPanel.BackColor = Theme.Background;
+            outputTextBox.BackColor = Theme.Background;
+            outputTextBox.ForeColor = Theme.Text;
+            outputTextBox.Enter += (sender, e) => outputBorderPanel.BackColor = Theme.Accent;
+            outputTextBox.Leave += (sender, e) => outputBorderPanel.BackColor = Theme.Border;
+
+            footerLayout.BackColor = Theme.Surface;
+            footerLayout.Paint += (sender, e) =>
+            {
+                using (var pen = new Pen(Theme.Border))
+                {
+                    e.Graphics.DrawLine(pen, 0, 0, footerLayout.Width, 0);
+                }
+            };
+
+            showInFolderLink.LinkColor = Theme.Accent;
+            showInFolderLink.ActiveLinkColor = Theme.AccentPressed;
+            showInFolderLink.VisitedLinkColor = Theme.Accent;
+            showInFolderLink.LinkBehavior = LinkBehavior.HoverUnderline;
         }
 
         private void ShowInfo(string message)
