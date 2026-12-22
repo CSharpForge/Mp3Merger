@@ -37,7 +37,7 @@ namespace Mp3Merger
         {
             MessageBox.Show(
                 "Something went wrong.\n\n" + (ex != null ? ex.Message : "Unknown error."),
-                "Mp3 Merger", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                "CSharpForge MP3 Merger", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

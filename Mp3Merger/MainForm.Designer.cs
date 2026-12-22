@@ -129,7 +129,7 @@ namespace Mp3Merger
             this.titleLabel.Margin = new System.Windows.Forms.Padding(0);
             this.titleLabel.Name = "titleLabel";
             this.titleLabel.TabIndex = 0;
-            this.titleLabel.Text = "Mp3 Merger";
+            this.titleLabel.Text = "MP3 Merger";
             this.titleLabel.UseMnemonic = false;
             //
             // subtitleLabel
@@ -509,7 +509,7 @@ namespace Mp3Merger
             this.MinimumSize = new System.Drawing.Size(600, 520);
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Mp3 Merger";
+            this.Text = "CSharpForge MP3 Merger";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainForm_FormClosing);
             this.rootLayout.ResumeLayout(false);
             this.rootLayout.PerformLayout();

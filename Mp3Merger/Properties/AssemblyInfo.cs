@@ -5,12 +5,12 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("Mp3Merger")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyTitle("CSharpForge MP3 Merger")]
+[assembly: AssemblyDescription("Merge several MP3 files into one, without re-encoding.")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("Mp3Merger")]
-[assembly: AssemblyCopyright("Copyright ©  2021")]
+[assembly: AssemblyCompany("CSharpForge")]
+[assembly: AssemblyProduct("CSharpForge MP3 Merger")]
+[assembly: AssemblyCopyright("Copyright © 2021-2026 CSharpForge")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

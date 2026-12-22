@@ -16,7 +16,7 @@ namespace Mp3Merger
 {
     public partial class MainForm : Form
     {
-        private const string AppName = "Mp3 Merger";
+        private const string AppName = "CSharpForge MP3 Merger";
         private const string DefaultOutputName = "Merged";
 
         private CancellationTokenSource mergeCancellation;
