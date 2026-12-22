@@ -499,12 +499,13 @@ namespace Mp3Merger
             //
             // MainForm
             //
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            // The font comes first: set after AutoScaleDimensions, it cancels the scaling.
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(720, 560);
             this.Controls.Add(this.rootLayout);
             this.Controls.Add(this.footerLayout);
-            this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MinimumSize = new System.Drawing.Size(600, 520);
             this.Name = "MainForm";

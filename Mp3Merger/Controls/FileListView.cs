@@ -35,14 +35,29 @@ namespace Mp3Merger.Controls
             base.OnHandleCreated(e);
             using (var graphics = CreateGraphics())
             {
-                scale = graphics.DpiY / 96f;
+                FitToScale(graphics.DpiY / 96f);
+            }
+        }
+
+        /// <summary>Windows Forms scales the control itself, but not its columns or rows.</summary>
+        private void FitToScale(float newScale)
+        {
+            if (SmallImageList != null && newScale == scale) return;
+
+            foreach (ColumnHeader column in Columns)
+            {
+                column.Width = (int)Math.Round(column.Width * newScale / scale);
             }
 
+            scale = newScale;
+
             // A details list takes its row height from its small image list.
-            if (SmallImageList == null)
-            {
-                SmallImageList = new ImageList { ImageSize = new Size(1, Px(RowHeight)) };
-            }
+            var previous = SmallImageList;
+            SmallImageList = new ImageList { ImageSize = new Size(1, Px(RowHeight)) };
+            if (previous != null) previous.Dispose();
+
+            // Lets the window share out the width again.
+            OnResize(EventArgs.Empty);
         }
 
         protected override void OnDrawColumnHeader(DrawListViewColumnHeaderEventArgs e)

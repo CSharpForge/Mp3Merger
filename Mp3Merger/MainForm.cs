@@ -40,6 +40,24 @@ namespace Mp3Merger
             SetStatus("Add the MP3 files you want to join.");
         }
 
+        protected override void OnLoad(EventArgs e)
+        {
+            FitToScreen();
+            base.OnLoad(e);
+        }
+
+        /// <summary>At a large display scale the window could open taller than the screen.</summary>
+        private void FitToScreen()
+        {
+            Size area = Screen.FromControl(this).WorkingArea.Size;
+            MinimumSize = new Size(Math.Min(MinimumSize.Width, area.Width), Math.Min(MinimumSize.Height, area.Height));
+            if (Width > area.Width || Height > area.Height)
+            {
+                Size = new Size(Math.Min(Width, area.Width), Math.Min(Height, area.Height));
+                CenterToScreen();
+            }
+        }
+
         private bool IsMerging
         {
             get { return mergeCancellation != null; }
@@ -172,6 +190,7 @@ namespace Mp3Merger
                     : "Skipped " + skippedOther + " items that couldn't be opened.");
             }
 
+            ClearLastResult();
             SetStatus(string.Join(" ", parts));
         }
 
@@ -222,6 +241,7 @@ namespace Mp3Merger
             listView.EndUpdate();
             SuggestOutputPath();
             RefreshState();
+            ClearLastResult();
             SetStatus(count == 1 ? "Removed 1 file." : "Removed " + count + " files.");
         }
 
@@ -241,6 +261,7 @@ namespace Mp3Merger
             listView.Items.Clear();
             SuggestOutputPath();
             RefreshState();
+            ClearLastResult();
             SetStatus("The list is empty. Add the MP3 files you want to join.");
         }
 
@@ -944,6 +965,16 @@ namespace Mp3Merger
                     ? "Add at least 2 files to merge"
                     : string.IsNullOrWhiteSpace(outputTextBox.Text) ? "Choose where to save the merged file" : "Join the files into one MP3");
             }
+        }
+
+        /// <summary>
+        /// Takes down the full progress bar and the link to the last merged file,
+        /// which no longer belong to the list on screen once it changes.
+        /// </summary>
+        private void ClearLastResult()
+        {
+            progressBar.Value = 0;
+            showInFolderLink.Visible = false;
         }
 
         private enum StatusKind
