@@ -57,6 +57,45 @@ msbuild Mp3Merger.sln /p:Configuration=Release
 
 The built executable will be in `Mp3Merger/bin/Release`.
 
+## Microsoft Store
+
+`.github/workflows/store.yml` packages the app as an MSIX and sends it to the Microsoft Store
+with Microsoft's [Store Developer CLI](https://learn.microsoft.com/windows/apps/publish/msstore-dev-cli/github-actions).
+Pushing a version tag (`v1.2.3`) publishes version `1.2.3.0` and sends it for certification.
+You can also run it by hand from the Actions tab, which by default leaves the submission as a
+draft in Partner Center. It does nothing until `STORE_PRODUCT_ID` is set.
+
+The package isn't signed here: the Store signs MSIX packages itself.
+
+### One-time setup
+
+1. **Let GitHub reach Partner Center.** In Partner Center, under Account settings > User
+   management > Microsoft Entra applications, add (or create) an Entra app and give it the
+   **Manager** role. In the Entra admin center, create a client secret for that app.
+2. **Add these secrets** (Settings > Secrets and variables > Actions > Secrets; organization
+   secrets work too, so both apps can share them):
+   - `AZURE_AD_TENANT_ID`: the Entra tenant ID
+   - `AZURE_AD_APPLICATION_CLIENT_ID`: the app's Application (client) ID
+   - `AZURE_AD_APPLICATION_SECRET`: the client secret
+   - `SELLER_ID`: your Seller ID, shown in Partner Center under Account settings (look for Seller ID or Publisher ID)
+3. **Add these variables** (same page, Variables tab). The identity values are in Partner Center
+   under your app > Product management > Product identity, and must match exactly:
+   - `STORE_PRODUCT_ID`: the Store ID (12 characters, starts with `9`)
+   - `STORE_IDENTITY_NAME`: Package/Identity/Name
+   - `STORE_PUBLISHER`: Package/Identity/Publisher (starts with `CN=`)
+   - `STORE_PUBLISHER_DISPLAY_NAME`: Package/Properties/PublisherDisplayName
+   - `STORE_DISPLAY_NAME`: the app name you reserved in Partner Center
+   - `STORE_ARCH` (optional): `x64` by default; set it to match your current Store package if
+     that one is `x86` or `neutral`
+4. **Turn on GitHub Actions** for this repository if it's off.
+
+### Releasing
+
+- The version must be higher than the one live in the Store, and the Store only accepts a last
+  part of `0` (the workflow makes `v1.2.3` into `1.2.3.0`).
+- The Store's automated publishing works for free apps only.
+- Store listing text and screenshots stay as they are in Partner Center; only the package changes.
+
 ## Project structure
 
 - `Mp3Merger/MainForm.cs` — main window: file list, drag and drop, output path, merge progress
