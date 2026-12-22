@@ -8,8 +8,10 @@ name: Publish to Microsoft Store
 #   pick the version and, by default, leaves the submission as a draft in Partner
 #   Center so you can check it there before sending it.
 #
-# It does nothing until the STORE_PRODUCT_ID repository variable is set. One-time
-# setup is in the "Microsoft Store" section of the README.
+# It does nothing until the STORE_IDENTITY_NAME repository variable is set. With the
+# identity variables set but no STORE_PRODUCT_ID, it only builds the MSIX package and
+# keeps it as a run artifact (useful for an app's first, manual Store submission).
+# One-time setup is in the "Microsoft Store" section of the README.
 
 on:
   push:
@@ -35,7 +37,7 @@ concurrency:
 
 jobs:
   publish:
-    if: vars.STORE_PRODUCT_ID != ''
+    if: vars.STORE_IDENTITY_NAME != ''
     runs-on: windows-latest
     steps:
       - name: Checkout
@@ -87,9 +89,11 @@ jobs:
           path: store-out/*.msix
 
       - name: Setup Microsoft Store Developer CLI
+        if: vars.STORE_PRODUCT_ID != ''
         uses: microsoft/microsoft-store-apppublisher@v1.1
 
       - name: Sign in to Partner Center
+        if: vars.STORE_PRODUCT_ID != ''
         shell: pwsh
         env:
           TENANT_ID: ${{ secrets.AZURE_AD_TENANT_ID }}
@@ -101,6 +105,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "msstore reconfigure failed ($LASTEXITCODE)" }
 
       - name: Submit to the Microsoft Store
+        if: vars.STORE_PRODUCT_ID != ''
         shell: pwsh
         env:
           PRODUCT_ID: ${{ vars.STORE_PRODUCT_ID }}

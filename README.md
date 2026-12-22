@@ -63,7 +63,8 @@ The built executable will be in `Mp3Merger/bin/Release`.
 with Microsoft's [Store Developer CLI](https://learn.microsoft.com/windows/apps/publish/msstore-dev-cli/github-actions).
 Pushing a version tag (`v1.2.3`) publishes version `1.2.3.0` and sends it for certification.
 You can also run it by hand from the Actions tab, which by default leaves the submission as a
-draft in Partner Center. It does nothing until `STORE_PRODUCT_ID` is set.
+draft in Partner Center. It does nothing until `STORE_IDENTITY_NAME` is set, and with the identity
+variables set but no `STORE_PRODUCT_ID` it only builds the package and keeps it on the run's page.
 
 The package isn't signed here: the Store signs MSIX packages itself.
 
@@ -77,7 +78,7 @@ The package isn't signed here: the Store signs MSIX packages itself.
    - `AZURE_AD_TENANT_ID`: the Entra tenant ID
    - `AZURE_AD_APPLICATION_CLIENT_ID`: the app's Application (client) ID
    - `AZURE_AD_APPLICATION_SECRET`: the client secret
-   - `SELLER_ID`: your Seller ID, shown in Partner Center under Account settings (look for Seller ID or Publisher ID)
+   - `SELLER_ID`: your Seller ID from Partner Center (Account settings > Legal info > Developer)
 3. **Add these variables** (same page, Variables tab). The identity values are in Partner Center
    under your app > Product management > Product identity, and must match exactly:
    - `STORE_PRODUCT_ID`: the Store ID (12 characters, starts with `9`)
@@ -88,6 +89,11 @@ The package isn't signed here: the Store signs MSIX packages itself.
    - `STORE_ARCH` (optional): `x64` by default; set it to match your current Store package if
      that one is `x86` or `neutral`
 4. **Turn on GitHub Actions** for this repository if it's off.
+
+Microsoft only lets an app be updated this way once it's live in the Store. For a brand-new app,
+reserve the name in Partner Center, set the identity variables (everything except
+`STORE_PRODUCT_ID`), run the workflow by hand, and upload the `.msix` from the run's page in your
+first Partner Center submission. After that one is live, add `STORE_PRODUCT_ID`.
 
 ### Releasing
 
