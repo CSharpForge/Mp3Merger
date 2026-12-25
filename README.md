@@ -2,6 +2,13 @@
 
 A lightweight Windows desktop app for merging multiple MP3 files into a single file.
 
+<a href="https://apps.microsoft.com/detail/9NDKPQZKF05K">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20light.svg">
+    <img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get CSharpForge MP3 Merger from Microsoft" width="200">
+  </picture>
+</a>
+
 ## Features
 
 - Add files with **Add files**, or drag MP3 files or whole folders in from Explorer (files are sorted by name, with "Track 2" before "Track 10")
@@ -20,7 +27,9 @@ A lightweight Windows desktop app for merging multiple MP3 files into a single f
 
 ## Download
 
-Grab the latest build from the [Releases](../../releases) page, unzip it, and run `Mp3Merger.exe`.
+Install it from the [Microsoft Store](https://apps.microsoft.com/detail/9NDKPQZKF05K), which also keeps it up to date.
+
+Or grab the latest build from the [Releases](../../releases) page, unzip it, and run `Mp3Merger.exe`.
 
 ## Usage
 
